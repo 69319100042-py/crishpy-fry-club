@@ -1,0 +1,661 @@
+/* =========================================
+   1. Variables & Reset (ตามคู่มือสีแบรนด์)
+========================================= */
+:root {
+    --bg-primary: #FCF5E3;      /* สีพื้นหลังหลัก: ครีมนวล */
+    --bg-secondary: #C8161D;    /* สีพื้นหลังรอง: แดงซอสมะเขือเทศ */
+    --text-primary: #3D160B;    /* สีข้อความหลัก: น้ำตาลเข้ม */
+    --text-inverse: #FFFFFF;    /* สีข้อความบนพื้นเข้ม: ขาว */
+    --btn-primary: #FFC119;     /* สีปุ่มกดหลัก: เหลืองเฟรนช์ฟรายส์ */
+    --btn-secondary: #E3242B;   /* สีปุ่มกดรอง: แดงสด */
+    --card-bg: #FFFFFF;
+    --border-radius: 16px;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Kanit', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .logo-text {
+    font-family: 'Fredoka', 'Kanit', sans-serif;
+    font-weight: 700;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.text-red {
+    color: var(--bg-secondary);
+}
+
+/* =========================================
+   2. Buttons & Hover Effects
+========================================= */
+.btn {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 50px;
+    font-family: 'Kanit', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: var(--transition);
+    box-shadow: 0 4px 10px rgba(61, 22, 11, 0.15);
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 18px rgba(61, 22, 11, 0.25);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* ปุ่มสีเหลืองเฟรนช์ฟรายส์ */
+.btn-primary {
+    background-color: var(--btn-primary);
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+}
+
+.btn-primary:hover {
+    background-color: #ffcf4d;
+}
+
+/* ปุ่มสีแดงสด */
+.btn-secondary {
+    background-color: var(--btn-secondary);
+    color: var(--btn-primary);
+    border-color: var(--btn-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-secondary);
+    color: var(--text-inverse);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.btn-lg {
+    padding: 14px 32px;
+    font-size: 1.15rem;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* =========================================
+   3. Sticky Navbar
+========================================= */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--bg-primary);
+    border-bottom: 3px solid var(--bg-secondary);
+    padding: 10px 0;
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    box-shadow: 0 4px 15px rgba(61, 22, 11, 0.12);
+    padding: 6px 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 65px;
+    width: auto;
+    transition: var(--transition);
+}
+
+.logo img:hover {
+    transform: rotate(-3deg) scale(1.05);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-links a:not(.btn) {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 1.05rem;
+    position: relative;
+    padding: 4px 0;
+    transition: var(--transition);
+}
+
+.nav-links a:not(.btn)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--bg-secondary);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+.nav-links a:not(.btn):hover {
+    color: var(--bg-secondary);
+}
+
+.nav-links a:not(.btn):hover::after {
+    width: 100%;
+}
+
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.mobile-menu-btn span {
+    width: 28px;
+    height: 3px;
+    background-color: var(--text-primary);
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+/* =========================================
+   4. Hero Section
+========================================= */
+.hero {
+    padding: 30px 0 60px;
+}
+
+.hero-image-wrapper {
+    border-radius: 24px;
+    overflow: hidden;
+    border: 4px solid var(--bg-secondary);
+    box-shadow: 0 12px 30px rgba(61, 22, 11, 0.15);
+    margin-bottom: 30px;
+}
+
+.hero-banner {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.badge-retro {
+    display: inline-block;
+    background-color: var(--bg-secondary);
+    color: var(--btn-primary);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.hero-title {
+    font-size: 3.2rem;
+    color: var(--bg-secondary);
+    text-shadow: 2px 2px 0px var(--btn-primary);
+    margin-bottom: 12px;
+    line-height: 1.1;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 28px;
+    font-weight: 400;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* =========================================
+   5. Section Headers
+========================================= */
+.section-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-header h2 {
+    font-size: 2.4rem;
+    margin-bottom: 8px;
+}
+
+.section-header p {
+    font-size: 1.1rem;
+    opacity: 0.85;
+}
+
+/* =========================================
+   6. Brand Highlights
+========================================= */
+.highlights {
+    padding: 60px 0;
+    background-color: #FFFDF7;
+    border-top: 2px dashed rgba(200, 22, 29, 0.25);
+    border-bottom: 2px dashed rgba(200, 22, 29, 0.25);
+}
+
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.highlight-card {
+    background-color: var(--bg-primary);
+    padding: 32px 24px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    border: 2px solid rgba(61, 22, 11, 0.1);
+    transition: var(--transition);
+}
+
+.highlight-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--bg-secondary);
+    box-shadow: 0 10px 25px rgba(200, 22, 29, 0.12);
+}
+
+.icon-box {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+    background-color: var(--card-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    border: 3px solid var(--btn-primary);
+}
+
+.icon-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.highlight-card h3 {
+    font-size: 1.35rem;
+    color: var(--bg-secondary);
+    margin-bottom: 10px;
+}
+
+/* =========================================
+   7. Best Sellers Menu Grid
+========================================= */
+.menu-section {
+    padding: 70px 0;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.product-card {
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid var(--text-primary);
+    box-shadow: 6px 6px 0px var(--bg-secondary);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 10px 10px 0px var(--btn-primary);
+}
+
+.product-img-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: var(--bg-secondary);
+}
+
+.product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.product-card:hover .product-img-wrap img {
+    transform: scale(1.06);
+}
+
+.product-info {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.product-title-row h3 {
+    font-size: 1.45rem;
+}
+
+.price-tag {
+    background-color: var(--btn-primary);
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 1.2rem;
+    padding: 4px 14px;
+    border-radius: 50px;
+    border: 2px solid var(--text-primary);
+}
+
+.product-desc {
+    font-size: 0.98rem;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+/* =========================================
+   8. Hot Deal Promotion Spotlight
+========================================= */
+.promotion-section {
+    background-color: var(--bg-secondary);
+    color: var(--text-inverse);
+    padding: 75px 0;
+}
+
+.promo-container {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.promo-image {
+    border-radius: 24px;
+    overflow: hidden;
+    border: 5px solid var(--btn-primary);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.promo-badge {
+    display: inline-block;
+    background-color: var(--btn-primary);
+    color: var(--text-primary);
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+}
+
+.promo-content h2 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    color: var(--btn-primary);
+}
+
+.promo-desc {
+    font-size: 1.15rem;
+    margin-bottom: 22px;
+}
+
+.promo-conditions {
+    list-style: none;
+    background-color: rgba(61, 22, 11, 0.25);
+    padding: 18px 22px;
+    border-radius: 14px;
+    margin-bottom: 28px;
+    border-left: 4px solid var(--btn-primary);
+}
+
+.promo-conditions li {
+    margin-bottom: 6px;
+}
+
+.promo-conditions li:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   9. Footer & Location
+========================================= */
+.footer {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    padding: 60px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1.2fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-logo {
+    width: 140px;
+    margin-bottom: 15px;
+}
+
+.footer h3 {
+    color: var(--btn-primary);
+    font-size: 1.35rem;
+    margin-bottom: 15px;
+}
+
+.footer-info p {
+    margin-bottom: 10px;
+}
+
+.map-box {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 3px solid var(--btn-primary);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(252, 245, 227, 0.15);
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* =========================================
+   10. Order Modal
+========================================= */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(61, 22, 11, 0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-box {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    padding: 35px 30px;
+    border-radius: 24px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    border: 4px solid var(--bg-secondary);
+    animation: popIn 0.25s ease;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.modal-logo {
+    width: 100px;
+    margin: 0 auto 12px;
+}
+
+.modal-box h3 {
+    font-size: 1.6rem;
+    color: var(--bg-secondary);
+    margin-bottom: 8px;
+}
+
+#selectedItemText {
+    font-weight: 600;
+    background-color: #FFFDF7;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px dashed var(--bg-secondary);
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* =========================================
+   11. Responsive (Tablet & Mobile)
+========================================= */
+@media (max-width: 992px) {
+    .highlights-grid,
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .promo-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .promo-conditions {
+        text-align: left;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-primary);
+        flex-direction: column;
+        padding: 20px;
+        gap: 16px;
+        border-bottom: 3px solid var(--bg-secondary);
+        display: none;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero-title {
+        font-size: 2.3rem;
+    }
+
+    .highlights-grid,
+    .menu-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}

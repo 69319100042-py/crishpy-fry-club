@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crispy Fry Club - กรอบอร่อยเต็มคำ สไตล์อเมริกันทอด</title>
+    <!-- Google Fonts: Kanit & Fredoka สำหรับความโค้งมนสไตล์อเมริกันไดเนอร์ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. Sticky Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <img src="images/logo.png" alt="Crispy Fry Club Logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">หน้าแรก</a>
+                <a href="#highlights">จุดเด่นของเรา</a>
+                <a href="#menu">เมนูขายดี</a>
+                <a href="#promotion">โปรโมชั่น</a>
+                <a href="#location">พิกัดร้าน</a>
+                <a href="#menu" class="btn btn-primary nav-cta">สั่งซื้อเลย</a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนู">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-image-wrapper">
+                <img src="images/banner.jpg" alt="Crispy Fry Club Banner" class="hero-banner">
+            </div>
+            <div class="hero-content">
+                <span class="badge-retro">AMERICAN DINER STYLE</span>
+                <h1 class="hero-title">Crispy Fry Club</h1>
+                <p class="hero-subtitle">"กรอบอร่อยเต็มคำ ฟินทุกสัมผัส กับร้านสไตล์อาหารอเมริกันทอดและซอสดิปรสเด็ด"</p>
+                <div class="hero-actions">
+                    <a href="#menu" class="btn btn-secondary btn-lg">BUY NOW / สั่งความอร่อย</a>
+                    <a href="#promotion" class="btn btn-outline btn-lg">ดูโปรโมชั่นสุดคุ้ม</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Brand Highlights -->
+    <section class="highlights" id="highlights">
+        <div class="container">
+            <div class="section-header">
+                <h2>ทำไมต้อง <span class="text-red">Crispy Fry Club?</span></h2>
+                <p>ความอร่อยระดับตำนานที่เราตั้งใจเสิร์ฟให้คุณในทุกคำ</p>
+            </div>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="icon-box">
+                        <img src="images/icon-01.png" alt="ทอดสดใหม่ทุกออเดอร์">
+                    </div>
+                    <h3>ทอดสดใหม่ทุกออเดอร์</h3>
+                    <p>เสิร์ฟร้อนๆ จากเตา กรอบนอกนุ่มใน ไม่อมน้ำมัน กรอบนานทุกคำ</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="icon-box">
+                        <img src="images/icon-02.png" alt="ซอสดิปรสเด็ดสูตรเฉพาะ">
+                    </div>
+                    <h3>ซอสดิปรสเด็ดสูตรเฉพาะ</h3>
+                    <p>เข้มข้นถึงใจสไตล์อเมริกันแท้ๆ จิ้มคู่กับเมนูไหนก็เข้ากันสุดๆ</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="icon-box">
+                        <img src="images/icon-03.png" alt="อิ่มคุ้มจัดเต็ม">
+                    </div>
+                    <h3>อิ่มคุ้มจัดเต็ม</h3>
+                    <p>คัดสรรวัตถุดิบชิ้นใหญ่ ให้ปริมาณจุใจในราคาที่จับต้องได้</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Best Sellers Menu Grid -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <h2>เมนูขายดี <span class="text-red">Best Sellers</span></h2>
+                <p>เมนูซิกเนเจอร์ที่ใครมาก็ต้องสั่ง อร่อยฟินหยุดไม่อยู่</p>
+            </div>
+            <div class="menu-grid">
+                <!-- สินค้า 1 -->
+                <div class="product-card">
+                    <div class="product-img-wrap">
+                        <img src="images/product-01.jpg" alt="ไก่ทอดกรอบ">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title-row">
+                            <h3>ไก่ทอดกรอบ</h3>
+                            <span class="price-tag">159.-</span>
+                        </div>
+                        <p class="product-desc">ไก่ทอดสูตรลับกรอบอร่อยทุกคำ เนื้อนุ่มชุ่มฉ่ำ เสิร์ฟพร้อมซอสดิป</p>
+                        <button class="btn btn-secondary btn-block order-btn" data-item="ไก่ทอดกรอบ (159.-)">คลิกสั่งซื้อ</button>
+                    </div>
+                </div>
+
+                <!-- สินค้า 2 -->
+                <div class="product-card">
+                    <div class="product-img-wrap">
+                        <img src="images/product-02.jpg" alt="เฟรนช์ฟรายส์">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title-row">
+                            <h3>เฟรนช์ฟรายส์</h3>
+                            <span class="price-tag">69.-</span>
+                        </div>
+                        <p class="product-desc">มันฝรั่งแท่งโต ทอดกรอบ หอมอร่อย คลุกเคล้าเครื่องปรุงสูตรพิเศษ</p>
+                        <button class="btn btn-secondary btn-block order-btn" data-item="เฟรนช์ฟรายส์ (69.-)">คลิกสั่งซื้อ</button>
+                    </div>
+                </div>
+
+                <!-- สินค้า 3 (ใช้ชื่อไฟล์ตามที่ระบุ) -->
+                <div class="product-card">
+                    <div class="product-img-wrap">
+                        <img src="images/product-02.jpg" alt="นักเก็ต">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title-row">
+                            <h3>นักเก็ตไก่</h3>
+                            <span class="price-tag">89.-</span>
+                        </div>
+                        <p class="product-desc">นักเก็ตเนื้อไก่แน่นๆ ชิ้นพอดีคำ อร่อยเพลิน ทานคู่กับซอสมะเขือเทศ</p>
+                        <button class="btn btn-secondary btn-block order-btn" data-item="นักเก็ตไก่ (89.-)">คลิกสั่งซื้อ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Hot Deal Promotion Spotlight -->
+    <section class="promotion-section" id="promotion">
+        <div class="container promo-container">
+            <div class="promo-image">
+                <img src="images/promotion.jpg" alt="โปรโมชั่นเซ็ตสุดคุ้ม Crispy Fry Club">
+            </div>
+            <div class="promo-content">
+                <span class="promo-badge">🔥 HOT DEAL PROMOTION</span>
+                <h2>เซ็ตสุดคุ้ม! ไก่ทอดกรอบ เฟรนช์ฟรายส์ และนักเก็ต</h2>
+                <p class="promo-desc">จัดเต็มความอร่อยครบทุกเมนูฮิตในเซ็ตเดียว เหมาะสำหรับปาร์ตี้กับเพื่อนหรือมื้อพิเศษสุดฟิน</p>
+                <ul class="promo-conditions">
+                    <li><strong>ระยะเวลาโปรโมชั่น:</strong> 1 – 30 มิถุนายน นี้เท่านั้น</li>
+                    <li><strong>เงื่อนไข:</strong> สงวนสิทธิ์ใช้ได้ 1 ครั้งต่อคน (หน้าร้านและเดลิเวอรี่)</li>
+                </ul>
+                <button class="btn btn-primary btn-lg order-btn" data-item="เซ็ตโปรโมชั่น Hot Deal">คลิกสั่งซื้อโปรนี้เลย!</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Location & Footer -->
+    <footer class="footer" id="location">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo.png" alt="Crispy Fry Club" class="footer-logo">
+                <p>ร้านอาหารฟาสต์ฟู้ดสไตล์อเมริกันเรโทร กรอบอร่อยเต็มคำ ฟินทุกสัมผัส</p>
+            </div>
+            <div class="footer-info">
+                <h3>พิกัดร้าน & เวลาเปิด-ปิด</h3>
+                <p>📍 ถนนนางงาม ตำบลบ่อยาง อำเภอเมืองสงขลา สงขลา 90000</p>
+                <p>⏰ เปิดบริการทุกวัน: 10:30 - 21:00 น.</p>
+                <p>📞 โทร: 089-XXX-XXXX</p>
+            </div>
+            <div class="footer-map">
+                <h3>แผนที่ร้าน</h3>
+                <div class="map-box">
+                    <iframe 
+                        src="https://maps.google.com/maps?q=ถนนนางงาม%20ตำบลบ่อยาง%20อำเภอเมืองสงขลา%20สงขลา%2090000&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" 
+                        height="180" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Crispy Fry Club. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modal จำลองการสั่งซื้อเมื่อกดปุ่ม -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeModal">×</button>
+            <img src="images/logo.png" alt="Crispy Fry Club" class="modal-logo">
+            <h3>สั่งความอร่อยได้เลย!</h3>
+            <p id="selectedItemText">คุณเลือก: -</p>
+            <div class="modal-actions">
+                <a href="https://line.me" target="_blank" class="btn btn-primary btn-block">สั่งผ่าน LINE OA</a>
+                <a href="tel:0890000000" class="btn btn-secondary btn-block">โทรสั่งเดลิเวอรี่ทันที</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
